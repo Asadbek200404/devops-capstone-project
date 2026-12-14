@@ -9,6 +9,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    services:
+      postgres:
+        image: postgres:alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout code
@@ -28,4 +42,6 @@ jobs:
         run: flake8 service tests --count --max-complexity=10 --max-line-length=127 --statistics
 
       - name: Run unit tests with nose
+        env:
+          DATABASE_URI: postgresql://postgres:postgres@localhost:5432/testdb
         run: nosetests
