@@ -16,9 +16,9 @@ spec:
     spec:
       containers:
       - name: accounts
-        image: us.icr.io/sn-labs-asadbekqadam/accounts:latest
+        image: image-registry.openshift-image-registry.svc:5000/sn-labs-asadbekqadam/accounts:latest
         ports:
         - containerPort: 8080
         env:
         - name: DATABASE_URI
-          value: sqlite:///test.db
+          value: sqlite:////tmp/test.db
