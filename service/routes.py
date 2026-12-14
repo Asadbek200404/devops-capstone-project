@@ -104,6 +104,8 @@ def check_content_type(media_type):
 ######################################################################
 # LIST ALL ACCOUNTS
 ######################################################################
+
+
 @app.route("/accounts", methods=["GET"])
 def list_accounts():
     """Returns all of the Accounts"""
