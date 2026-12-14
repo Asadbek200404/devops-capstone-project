@@ -1,0 +1,15 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/accounts-6b447d4fbf-9cwkr   1/1     Running   0          51s
+pod/accounts-6b447d4fbf-9stkh   1/1     Running   0          44s
+pod/accounts-6b447d4fbf-brkvm   1/1     Running   0          57s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/accounts   ClusterIP   172.21.62.203   <none>        8080/TCP   3m4s
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/accounts   3/3     3            3           3m4s
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/accounts-6b447d4fbf   3         3         3       57s
+replicaset.apps/accounts-6b5b86d794   0         0         0       2m6s
+replicaset.apps/accounts-7f4868dd4f   0         0         0       3m4s
