@@ -1,3 +1,4 @@
+from service import talisman
 """
 Account API Service Test Suite
 
@@ -41,6 +42,7 @@ class TestAccountService(TestCase):
         """Runs once before test suite"""
 
     def setUp(self):
+        talisman.force_https = False
         """Runs before each test"""
         db.session.query(Account).delete()  # clean up the last tests
         db.session.commit()
